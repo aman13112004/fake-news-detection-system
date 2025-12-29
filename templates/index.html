@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fake News Detection System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            resize: none;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 6px;
+            background-color: #f1f1f1;
+        }
+
+        .true {
+            color: green;
+            font-weight: bold;
+        }
+
+        .false {
+            color: red;
+            font-weight: bold;
+        }
+
+        .uncertain {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .confidence {
+            margin-top: 8px;
+            font-size: 16px;
+        }
+
+        .reason {
+            margin-top: 12px;
+            font-size: 15px;
+            color: #444;
+        }
+
+        blockquote {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #eef2f5;
+            border-left: 4px solid #007bff;
+            font-style: italic;
+            color: #333;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Fake News Detection System</h1>
+
+    <form method="POST" action="/predict">
+        <textarea name="news" placeholder="Enter a news statement here..." required></textarea>
+        <br>
+        <button type="submit">Check</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <h2>
+            Prediction:
+            {% if prediction == "TRUE" %}
+                <span class="true">TRUE</span>
+            {% elif prediction == "FALSE" %}
+                <span class="false">FALSE</span>
+            {% else %}
+                <span class="uncertain">UNCERTAIN</span>
+            {% endif %}
+        </h2>
+
+        <div class="confidence">
+            <strong>Confidence:</strong> {{ confidence }}%
+        </div>
+
+        {% if reason %}
+        <div class="reason">
+            <strong>Reason:</strong> {{ reason }}
+        </div>
+        {% endif %}
+
+        {% if wiki_snippet %}
+        <blockquote>
+            <strong>Wikipedia Evidence:</strong><br>
+            {{ wiki_snippet }}
+        </blockquote>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <footer>
+        <p>Hybrid Fake News Detection System using Machine Learning and External Knowledge Sources</p>
+    </footer>
+</div>
+
+</body>
+</html>
